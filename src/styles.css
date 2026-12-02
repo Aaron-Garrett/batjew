@@ -1,0 +1,227 @@
+:root {
+  --bg: #0f1424;
+  --bg-2: #171d33;
+  --text: #f1ede4;
+  --muted: #a9adc0;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-hover: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #f0c27a;
+  --accent-2: #d98b4a;
+  --glow-a: rgba(217, 139, 74, 0.28);
+  --glow-b: rgba(96, 112, 220, 0.28);
+  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #faf6ef;
+    --bg-2: #f1e9db;
+    --text: #1d2033;
+    --muted: #5f6376;
+    --card: rgba(255, 255, 255, 0.75);
+    --card-hover: #ffffff;
+    --border: rgba(29, 32, 51, 0.1);
+    --accent: #b2672a;
+    --accent-2: #8c4a16;
+    --glow-a: rgba(235, 170, 100, 0.4);
+    --glow-b: rgba(130, 150, 240, 0.28);
+    --shadow: 0 20px 45px -22px rgba(60, 40, 10, 0.35);
+    color-scheme: light;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(160deg, var(--bg), var(--bg-2));
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-inline: 1.25rem;
+}
+
+.glow {
+  position: absolute;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-a {
+  background: var(--glow-a);
+  top: -14rem;
+  left: -10rem;
+}
+.glow-b {
+  background: var(--glow-b);
+  bottom: -16rem;
+  right: -12rem;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding-block: 5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: rise 0.7s ease both;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  animation: rise 0.7s 0.05s ease both;
+}
+h1 span {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin: 1.25rem 0 3.5rem;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--muted);
+  animation: rise 0.7s 0.1s ease both;
+}
+
+.cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  animation: rise 0.7s var(--delay, 0.2s) ease both;
+}
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px);
+  background: var(--card-hover);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  margin-bottom: 1.25rem;
+}
+.icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+}
+.card p {
+  margin: 0 0 1.5rem;
+  line-height: 1.55;
+  color: var(--muted);
+  flex: 1;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+.visit svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 0.25s ease;
+}
+.card:hover .visit svg,
+.card:focus-visible .visit svg {
+  transform: translateX(5px);
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  padding-block: 1.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
